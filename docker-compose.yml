@@ -1,0 +1,18 @@
+services:
+
+  sqlserver:
+      image: mcr.microsoft.com/mssql/server:2022-latest
+      environment:
+        SA_PASSWORD: "123John@"
+        ACCEPT_EULA: "Y"
+      ports:
+        - "1433:1433"
+  usuario-tareas-api:
+    build: .
+    ports:
+      - "5010:8080"
+    depends_on:
+      - sqlserver
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Server=sqlserver;Database=UsuarioTareas;User=sa;Password=123John@;TrustServerCertificate=True
